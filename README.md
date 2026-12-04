@@ -7,13 +7,14 @@
 **Armazenamento ilimitado e grátis no Windows, usando a sua própria conta do Telegram.**<br>
 Uma unidade **T:** no Explorador de Arquivos, que funciona como um HD externo sem limite de espaço.
 
-[![Baixar a versão mais recente](https://img.shields.io/github/v/release/ogabrielgamer/infinyt-drive?label=baixar&color=0A9BFF&style=for-the-badge)](https://github.com/ogabrielgamer/infinyt-drive/releases/latest)
-[![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-081340?style=for-the-badge)](#o-que-voc%C3%AA-precisa)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-081340?style=for-the-badge)](LICENSE.txt)
+<a href="https://github.com/ogabrielgamer/infinyt-drive/releases/latest/download/Infinyt-Drive-Windows.zip"><img src="docs/img/botao-baixar.svg" alt="Baixar para Windows" height="60"></a>
+&nbsp;
+<a href="docs/Tutorial-Infinyt-Drive.pdf"><img src="docs/img/botao-tutorial.svg" alt="Tutorial em PDF" height="60"></a>
 
-**[⬇ Baixar para Windows](https://github.com/ogabrielgamer/infinyt-drive/releases/latest/download/Infinyt-Drive-Windows.zip)** ·
-**[📘 Tutorial completo em PDF](docs/Tutorial-Infinyt-Drive.pdf)** ·
-**[Instagram @ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/)**
+[![Versão](https://img.shields.io/github/v/release/ogabrielgamer/infinyt-drive?label=vers%C3%A3o&color=0A9BFF)](https://github.com/ogabrielgamer/infinyt-drive/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ogabrielgamer/infinyt-drive/total?label=downloads&color=0A9BFF)](https://github.com/ogabrielgamer/infinyt-drive/releases)
+[![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-081340)](#o-que-você-precisa)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-081340)](LICENSE.txt)
 
 🔑 **Para ativar, siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram e peça o seu código grátis no Direct.**
 
@@ -21,6 +22,8 @@ Uma unidade **T:** no Explorador de Arquivos, que funciona como um HD externo se
 
 > [!NOTE]
 > O Infinyt Drive é um app **independente e não oficial** que usa a API do Telegram. Ele não é feito, mantido nem apoiado pelo Telegram. Os seus arquivos ficam guardados na **sua** conta, num canal privado que só você acessa.
+
+<p align="center"><img src="docs/img/destaques.png" alt="Espaço ilimitado, unidade T: no seu PC e grátis" width="100%"></p>
 
 ---
 
@@ -59,6 +62,11 @@ Depois de instalado, aparece no **Explorador de Arquivos** uma unidade nova, **I
 
 ## O que ele faz por você
 
+<p align="center"><img src="docs/img/recursos.png" alt="Recursos: unidade T:, Cofre com senha, arquivos gigantes, pastas que viram canais, vários computadores, rápido e conferido" width="100%"></p>
+
+<details>
+<summary><b>Ver todos os recursos em detalhe</b></summary>
+
 | Recurso | O que significa na prática |
 |---|---|
 | ♾️ **Espaço ilimitado** | Guarde vídeos, fotos, projetos, backups e instaladores sem pagar por armazenamento. |
@@ -74,14 +82,11 @@ Depois de instalado, aparece no **Explorador de Arquivos** uma unidade nova, **I
 | 🖼️ **Miniaturas e ícones** | Pastas com fotos, vídeos e PDFs abrem com as miniaturas, sem baixar tudo. |
 | 🔁 **Retoma sozinho** | Se você desligar no meio de um envio, ele recomeça na próxima vez que a unidade abrir. |
 
+</details>
+
 ## Como funciona
 
-```mermaid
-flowchart LR
-    A["💻 Seu PC<br/>Unidade T: no Explorador"] -->|copia e cola| B["♾️ Infinyt Drive<br/>cópia rápida no PC + envio"]
-    B -->|API do Telegram| C["☁️ Sua conta do Telegram<br/>canal privado, só seu"]
-    C -->|abre sob demanda| B
-```
+<p align="center"><img src="docs/img/fluxo.png" alt="Seu PC, Infinyt Drive e sua conta do Telegram: como os arquivos fluem" width="100%"></p>
 
 1. Você copia um arquivo para a unidade **T:**. Ele aparece na hora, porque primeiro vai para uma cópia rápida no seu PC.
 2. Uns 3 segundos depois, o app começa a enviar para o seu canal privado no Telegram. Cada arquivo vira uma mensagem.
@@ -91,16 +96,7 @@ flowchart LR
 
 ## Para que serve e para que não serve
 
-| ✅ Ótimo para | ❌ Não use para |
-|---|---|
-| Vídeos e renders prontos | Programas instalados ou o Windows |
-| Projetos encerrados, compactados em .zip | Projetos que você está editando agora |
-| Fotos e vídeos pessoais, como **cópia** | Jogos instalados |
-| Instaladores e arquivos grandes que você usa pouco | Bancos de dados e pastas de código |
-| Backups | A **única** cópia de algo importante |
-
-> [!TIP]
-> **A regra de ouro:** trabalhe no HD ou SSD do computador e mande para a unidade T: o que já está pronto. O Infinyt Drive é um **arquivo morto com espaço ilimitado**, não um disco de trabalho: tudo passa pela internet, e isso nunca vai ter a velocidade de um SSD.
+<p align="center"><img src="docs/img/serve.png" alt="Ótimo para vídeos, projetos finalizados, backups. Não use para programas, jogos ou a única cópia de algo importante" width="100%"></p>
 
 > [!TIP]
 > **Pastas com milhares de arquivos pequenos:** compacte antes (botão direito > *Compactar para arquivo ZIP*). Mil arquivos pequenos demoram muito mais do que um arquivo grande com o mesmo tamanho total.
@@ -115,6 +111,11 @@ flowchart LR
 ## Instalação passo a passo
 
 O Infinyt Drive não tem instalador: é uma pasta pronta. Você só precisa colocá-la num lugar fixo.
+
+<p align="center"><img src="docs/img/instalar.png" alt="Instalação em 6 passos: baixar, extrair, colocar no lugar certo, abrir, entrar com o Telegram e ativar" width="100%"></p>
+
+**Passo a passo detalhado:**
+
 
 1. **Baixe o app.** Clique em **[Baixar para Windows](https://github.com/ogabrielgamer/infinyt-drive/releases/latest/download/Infinyt-Drive-Windows.zip)**. Vai baixar o arquivo `Infinyt-Drive-Windows.zip`.
 2. **Extraia.** Clique com o botão direito no arquivo baixado e escolha **Extrair tudo**. Vai aparecer a pasta `Infinyt Drive`.
