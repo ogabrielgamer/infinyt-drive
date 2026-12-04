@@ -7,9 +7,9 @@
 **Armazenamento ilimitado e grátis no Windows, usando a sua própria conta do Telegram.**<br>
 Uma unidade **T:** no Explorador de Arquivos, que funciona como um HD externo sem limite de espaço.
 
-<a href="https://github.com/ogabrielgamer/infinyt-drive/releases/latest/download/Infinyt-Drive-Windows.zip"><img src="docs/img/botao-baixar.svg" alt="Baixar para Windows" height="60"></a>
+<a href="https://infinyt-drive.ogabrielssz.workers.dev/#baixar"><img src="docs/img/botao-baixar.svg" alt="Baixar para Windows" height="60"></a>
 &nbsp;
-<a href="docs/Tutorial-Infinyt-Drive.pdf"><img src="docs/img/botao-tutorial.svg" alt="Tutorial em PDF" height="60"></a>
+<a href="https://github.com/ogabrielgamer/infinyt-drive/releases/latest/download/Tutorial-Infinyt-Drive.pdf"><img src="docs/img/botao-tutorial.svg" alt="Tutorial em PDF" height="60"></a>
 
 [![Versão](https://img.shields.io/github/v/release/ogabrielgamer/infinyt-drive?label=vers%C3%A3o&color=0A9BFF)](https://github.com/ogabrielgamer/infinyt-drive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/ogabrielgamer/infinyt-drive/total?label=downloads&color=0A9BFF)](https://github.com/ogabrielgamer/infinyt-drive/releases)
