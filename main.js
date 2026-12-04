@@ -262,7 +262,7 @@ ipcMain.handle('ativarCofre', wrap((senha) => engine.ativarCofre(senha)));
 ipcMain.handle('esquecerCofre', wrap(() => engine.esquecerCofre()));
 ipcMain.handle('abrirCofre', wrap(() => { const L = engine.cofreMounter.letter; if (L) shell.openPath(`${L}:\\`); }));
 ipcMain.handle('ativar', wrap(async (codigo) => {
-  const s = engine.ativar(codigo);
+  const s = await engine.ativar(codigo);
   if (config.autoMount !== false) doMount().then(() => engine.refreshLetters()).catch(() => {});
   return s;
 }));

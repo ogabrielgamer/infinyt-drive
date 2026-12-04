@@ -13,6 +13,14 @@ const outra = crypto.generateKeyPairSync('ed25519').privateKey.export({ type: 'p
 let erro = null; try { a.gerar('123456789', outra); } catch (e) { erro = e.message; }
 ok(!!erro, 'chave de outra pessoa não gera código válido: ' + erro);
 
+// Código real gerado pelo site de ativação (Cloudflare) para a conta 5551234.
+const DO_SITE = 'INF-9QFZLfw95PgwLSg4Mdd3dPb1v2sNT5hqaNX8SYRShOyQg_fvBDzj_xUKm7X4T1MBCmrz9M7QzOuAMUXE4oUNBA';
+ok(a.verificar('5551234', DO_SITE), 'código do site de ativação é aceito');
+ok(!a.verificar('5551235', DO_SITE), 'código do site não vale para outra conta');
+ok(a.normalizarCurto('0j78 pp1q') === '0J78-PP1Q', 'código curto aceita minúsculas e espaço');
+ok(a.normalizarCurto('OJ78-PPIQ') === '0J78-PP1Q', 'código curto corrige O→0 e I→1');
+ok(a.normalizarCurto('INF-abc') === null && a.normalizarCurto('ABC') === null, 'código completo ou curto demais não é tratado como curto');
+
 const arq = process.env.INFINYT_CHAVE_GERADOR;
 if (arq && fs.existsSync(arq)) {
   const chave = fs.readFileSync(arq, 'utf8');

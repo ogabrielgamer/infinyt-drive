@@ -160,14 +160,17 @@ Você entra **uma vez só**. Depois, o app lembra do login sozinho.
 
 ## Ativação: o seu código pessoal
 
-Depois do login, o app pede um **código de ativação**. Ele é **gratuito**: **siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram e peça o seu código no Direct**. Você ativa **uma vez só**.
+Depois do login, o app pede um **código de ativação**. Ele é **gratuito**: **siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram**. No Destaque **Infinyt Drive** tem o link do site que gera o seu código na hora. Você ativa **uma vez só**.
 
 <p align="center"><img src="docs/img/ativar.png" alt="Tela de ativação do Infinyt Drive com o número da conta e o campo do código" width="75%"></p>
 
-1. Na tela **Ative o Infinyt Drive**, clique em **Copiar número**. É o número da sua conta do Telegram.
-2. Clique em **Abrir o Instagram @ogabriel.ssz**, siga o perfil e mande esse número por mensagem no Direct, pedindo o seu código.
-3. Você recebe um código que começa com `INF-`. Copie o código **inteiro**, cole no campo **Código de ativação** e clique em **Ativar**.
-4. Pronto: a unidade monta sozinha. Você não precisa digitar o código de novo, nem quando o PC reinicia.
+1. Na tela **Ative o Infinyt Drive** aparece o **número da sua conta** do Telegram.
+2. Siga **@ogabriel.ssz** no Instagram e abra o Destaque **Infinyt Drive**. Toque no link do site (pode ser pelo celular).
+3. No site, digite o número da sua conta e toque em **Gerar meu código**. Sai um código curto, tipo `K7P4-QX2M`.
+4. No PC, digite esse código no campo **Código de ativação** e clique em **Ativar**. O app confere o código pela internet uma vez e monta a unidade sozinho. Você não precisa digitar de novo, nem quando o PC reinicia.
+
+> [!TIP]
+> Também vale o código longo (começa com `INF-`) que o criador manda pelo Direct, se você pedir por lá.
 
 > [!NOTE]
 > O código é **pessoal**: ele só funciona na conta do Telegram para a qual foi gerado. Num segundo computador com a **mesma conta**, use o mesmo código. Com **outra conta**, peça outro código.
@@ -351,7 +354,7 @@ A conta foi desconectada (por você em Opções, ou pelo Telegram em Configuraç
 <details>
 <summary><b>"Código inválido para esta conta"</b></summary>
 
-Confira se copiou o código **inteiro**, desde o `INF-`. Se você entrou com outra conta do Telegram depois de pedir o código, ele não vale para essa conta: peça um código com o número que aparece agora na tela.
+Confira se digitou o código certo (o curto tem 8 letras e números, como `K7P4-QX2M`). Se você entrou com outra conta do Telegram depois de gerar o código, ele não vale para essa conta: gere de novo com o número que aparece agora na tela. Se aparecer "não consegui falar com o site de ativação", confira a internet.
 </details>
 
 <details>
@@ -366,10 +369,10 @@ Confira maiúsculas, minúsculas e o Caps Lock. A senha é a que você criou no 
 Sim. O app é gratuito e de código aberto, e o armazenamento do Telegram não tem custo. O Telegram Premium é opcional e só aumenta a velocidade.
 
 **Por que preciso de um código de ativação?**<br>
-Cada pessoa recebe o seu código direto do criador. É gratuito: siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram e peça no Direct, mandando o número que aparece na tela de ativação.
+É gratuito: siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram e gere o seu código no site que está no Destaque **Infinyt Drive**, com o número que aparece na tela de ativação.
 
 **Perdi o código ou formatei o PC. E agora?**<br>
-Peça de novo pelo Instagram, com o mesmo número: o código de uma conta é sempre o mesmo.
+Gere de novo no site, com o mesmo número: o código de uma conta é sempre o mesmo.
 
 **Quanto espaço eu tenho?**<br>
 O Telegram não informa limite total para arquivos guardados em uma conta. Na prática, você guarda o que precisar.
@@ -428,7 +431,9 @@ O arquivo gerado (`src/chave-api.dat`) está no `.gitignore`. Para testar sem gr
 
 ### Códigos de ativação
 
-Cada código é uma assinatura digital **Ed25519** do ID da conta do Telegram da pessoa. O app confere com a chave pública que está em `src/ativacao.js`, sem internet e sem servidor, então um código só vale para a conta certa. Os códigos são gerados com a chave privada do criador (`gerador-infinyt.key`), que **não está no repositório**: no PC onde esse arquivo está, ao lado do `Infinyt Drive.exe` ou na pasta de dados, o app mostra o **Gerador de códigos** em Opções e já vem ativado.
+Cada código é uma assinatura digital **Ed25519** do ID da conta do Telegram da pessoa. O app confere com as chaves públicas que estão em `src/ativacao.js`, sem servidor, então um código só vale para a conta certa.
+
+O **site de ativação** (`site/`) roda num Cloudflare Worker grátis. Ele dá um código curto (HMAC do ID) e o app troca esse código, uma única vez, pelo código completo assinado com a chave do site. A chave privada do site foi criada dentro da própria Cloudflare e nunca saiu de lá; a página fica num caminho secreto, divulgado só nos Destaques do Instagram. Os códigos são gerados com a chave privada do criador (`gerador-infinyt.key`), que **não está no repositório**: no PC onde esse arquivo está, ao lado do `Infinyt Drive.exe` ou na pasta de dados, o app mostra o **Gerador de códigos** em Opções e já vem ativado.
 
 ### Rodar, testar e empacotar
 

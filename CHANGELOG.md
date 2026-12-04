@@ -13,5 +13,6 @@ Primeira versão pública do Infinyt Drive.
 - Pastas da raiz como canais privados, sincronização de conversas e entre vários PCs.
 - Novo visual, novo nome e novo ícone.
 - Tela **Sobre** em Opções, com os créditos dos componentes de terceiros.
+- **Site de ativação**: a pessoa gera o próprio código curto (ex.: K7P4-QX2M) no site que fica no Destaque do Instagram @ogabriel.ssz; o app confere pela internet uma vez.
 - **Ativação por código pessoal**: cada conta do Telegram recebe o seu código, pedido no Direct do Instagram @ogabriel.ssz (siga o perfil e mande o número da sua conta). O código é conferido no próprio app, sem servidor, e só funciona na conta certa.
 - Código aberto, com script de empacotamento que confere o SHA-256 de cada componente baixado, e testes automatizados.

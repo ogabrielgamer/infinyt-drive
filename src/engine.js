@@ -450,8 +450,10 @@ class Engine {
     return !!(a && ativacao.verificar(this.user.id, a.codigo));
   }
 
-  ativar(codigo) {
+  async ativar(codigo) {
     if (!this.user) throw new Error('Entre com a sua conta do Telegram primeiro.');
+    // Código curto do site (ex.: K7P4-QX2M): troca uma vez pelo código completo, que fica salvo aqui.
+    if (ativacao.normalizarCurto(codigo)) codigo = await ativacao.trocarCurto(this.user.id, codigo);
     if (!ativacao.verificar(this.user.id, codigo)) {
       throw new Error('Código inválido para esta conta. Confira se copiou o código inteiro e se pediu com o número desta conta.');
     }

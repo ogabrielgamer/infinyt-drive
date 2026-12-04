@@ -405,7 +405,7 @@ $('btAtivInsta').onclick = () => api.abrirInstagram();
 $('btAtivar').onclick = async () => {
   const codigo = $('ativCodigo').value.trim();
   const erro = $('btAtivar').closest('.cartao').querySelector('.erro-inline');
-  if (!codigo) { erro.textContent = 'Cole o código que você recebeu no Instagram.'; erro.classList.remove('oculto'); return; }
+  if (!codigo) { erro.textContent = 'Digite o código que você gerou no site (ex.: K7P4-QX2M).'; erro.classList.remove('oculto'); return; }
   if (await chamar($('btAtivar'), 'ativar', codigo)) { $('ativCodigo').value = ''; toast('Infinyt Drive ativado! Montando a unidade...'); }
 };
 $('ativCodigo').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('btAtivar').click(); });
