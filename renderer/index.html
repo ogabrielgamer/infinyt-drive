@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Infinyt Drive</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="lateral">
+  <div class="marca">
+    <img src="../assets/icon.png" alt="">
+    <div><b>Infinyt Drive</b><small>Ilimitado, com o seu Telegram</small></div>
+  </div>
+  <nav>
+    <button class="nav ativo" data-tela="unidade">Unidade</button>
+    <button class="nav" data-tela="velocidade">Velocidade</button>
+    <button class="nav" data-tela="sync">Sincronizar</button>
+    <button class="nav" data-tela="opcoes">Opções</button>
+    <button class="nav" data-tela="registro">Registro</button>
+  </nav>
+  <div class="usuario" id="usuario"></div>
+  <footer>
+    <a href="#" id="lnkInsta" class="insta" title="Instagram de Gabriel Souza"><img id="igGlyph" src="instagram-glyph.png" alt="" hidden><span>@ogabriel.ssz</span></a>
+  </footer>
+</aside>
+
+<main>
+  <!-- Login: QR Code ou telefone -->
+  <section id="telaLogin" class="tela oculto">
+    <h1>Conecte sua conta do Telegram</h1>
+    <p class="sub">O Infinyt Drive usa a API do Telegram e guarda seus arquivos num canal privado da sua própria conta. Depois do login, ele cria esse canal e monta a unidade sozinho.</p>
+    <p class="erro-inline oculto" id="semChave">Esta cópia do Infinyt Drive está incompleta (sem a chave do app). Baixe o app de novo.</p>
+    <div class="cartao oculto" id="passoReconectando">
+      <h2>Entrando na sua conta...</h2>
+      <p class="dica" id="dicaReconectando">Usando o login salvo. Não precisa escanear de novo.</p>
+      <div class="barra"><i class="anda"></i></div>
+      <div class="acoes"><button class="sec" id="btOutraConta">Entrar com outra conta</button></div>
+    </div>
+    <div class="abas" id="abas">
+      <button class="aba ativo" data-aba="qr">QR Code</button>
+      <button class="aba" data-aba="tel">Telefone</button>
+    </div>
+    <div class="cartao qrcartao" id="passoQr">
+      <div class="qrbox"><img id="qrImg" alt="QR Code de login"><div id="qrCarregando" class="qrcarr">Gerando QR Code…</div></div>
+      <ol class="passos">
+        <li>Abra o <b>Telegram</b> no celular.</li>
+        <li>Vá em <b>Configurações → Dispositivos → Conectar dispositivo</b>.</li>
+        <li>Aponte a câmera para este QR Code.</li>
+      </ol>
+    </div>
+    <div class="cartao oculto" id="passoTel">
+      <h2>Seu número</h2>
+      <label>Seu número do Telegram (com DDD)<input id="tel" placeholder="+55 00 00000-0000" inputmode="tel" autocomplete="off"></label>
+      <p class="dica" id="telPrevia"></p>
+      <div class="acoes"><button class="prim" id="btCodigo">Enviar código</button></div>
+    </div>
+    <div class="cartao oculto" id="passoCod">
+      <h2>Código</h2>
+      <p class="dica" id="dicaCod">Digite o código que chegou no app do Telegram.</p>
+      <label>Código<input id="cod" inputmode="numeric" maxlength="8" placeholder="12345"></label>
+      <div class="acoes"><button class="prim" id="btEntrar">Entrar</button><button class="sec" id="btVoltarTel">Voltar</button></div>
+    </div>
+    <div class="cartao oculto" id="passoSenha">
+      <h2>Verificação em duas etapas</h2>
+      <p class="dica">Sua conta tem senha de duas etapas. Digite-a para concluir.</p>
+      <label>Senha da nuvem do Telegram<input id="senha" type="password" autocomplete="off"></label>
+      <div class="acoes"><button class="prim" id="btSenha">Confirmar</button></div>
+    </div>
+  </section>
+
+  <!-- Painel -->
+  <!-- Ativação: um código por conta do Telegram, pedido no Instagram -->
+  <section id="telaAtivar" class="tela oculto">
+    <h1>Ative o Infinyt Drive</h1>
+    <p class="sub">Falta só um passo. O código de ativação é gratuito e pessoal: cada conta do Telegram tem o seu, e você ativa uma vez só.</p>
+    <div class="cartao">
+      <h2>1. Peça o seu código</h2>
+      <p class="dica">Siga <b>@ogabriel.ssz</b> no Instagram e mande no Direct o número da sua conta, que aparece aqui embaixo. O código é grátis.</p>
+      <div class="idconta"><span id="ativId">—</span><button class="sec" id="btCopiarId">Copiar número</button></div>
+      <div class="acoes"><button class="prim" id="btAtivInsta">Abrir o Instagram @ogabriel.ssz</button></div>
+    </div>
+    <div class="cartao">
+      <h2>2. Cole o código que você recebeu</h2>
+      <label>Código de ativação<input id="ativCodigo" placeholder="INF-..." autocomplete="off" spellcheck="false"></label>
+      <p class="erro-inline oculto"></p>
+      <div class="acoes"><button class="prim" id="btAtivar">Ativar</button><button class="sec" id="btAtivSair">Entrar com outra conta</button></div>
+    </div>
+  </section>
+
+  <section id="telaUnidade" class="tela oculto">
+    <div class="disco" id="disco">
+      <svg class="laco" viewBox="0 0 400 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="gFita" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0A9BFF"/><stop offset=".55" stop-color="#48D4FF"/><stop offset="1" stop-color="#0A9BFF"/>
+          </linearGradient>
+        </defs>
+        <path class="trilha" d="M200 100 C235 55 280 35 320 40 C365 47 380 80 380 100 C380 120 365 153 320 160 C280 165 235 145 200 100 C165 55 120 35 80 40 C35 47 20 80 20 100 C20 120 35 153 80 160 C120 165 165 145 200 100 Z"/>
+        <path class="fita" d="M200 100 C235 55 280 35 320 40 C365 47 380 80 380 100 C380 120 365 153 320 160 C280 165 235 145 200 100 C165 55 120 35 80 40 C35 47 20 80 20 100 C20 120 35 153 80 160 C120 165 165 145 200 100 Z"/>
+        <circle class="viajante" r="7"/>
+      </svg>
+      <div class="disco-info">
+        <p class="unidade-letra" id="discoLetra">T:</p>
+        <h1 id="discoTitulo" class="so-leitor">Infinyt Drive</h1>
+        <p id="discoSub" class="sub">Desmontada</p>
+        <p id="discoUso" class="uso"></p>
+      </div>
+      <div class="disco-acoes">
+        <label class="letra">Letra da unidade<select id="letra"></select></label>
+        <button class="prim" id="btMontar">Montar unidade</button>
+        <button class="prim oculto" id="btAbrir">Abrir no Explorador</button>
+        <button class="sec oculto" id="btAbrirCofre">Abrir Cofre</button>
+        <button class="sec oculto" id="btDesmontar">Desmontar</button>
+      </div>
+    </div>
+
+    <dl class="numeros">
+      <div><dd id="nArq">0</dd><dt>arquivos</dt></div>
+      <div><dd id="nPastas">0</dd><dt>pastas</dt></div>
+      <div><dd id="nUso">0 B</dd><dt>no Telegram</dt></div>
+      <div><dd id="nModo">—</dd><dt>modo</dt></div>
+    </dl>
+
+    <section class="bloco">
+      <div class="bloco-topo"><h2>Transferências</h2><p class="ritmo" id="ritmo"></p></div>
+      <div id="atividade" class="atividade"></div>
+    </section>
+    <div class="aviso oculto" id="avisoWinfsp">
+      <span>Falta o componente <b>WinFsp</b>. Sem ele, a unidade só aceita arquivos de até 50 MB. Ele já vem junto com o Infinyt Drive; o Windows vai pedir permissão para instalar.</span>
+      <button class="prim" id="btWinfsp">Instalar WinFsp</button>
+    </div>
+  </section>
+
+  <section id="telaSync" class="tela oculto">
+    <h1>Sincronizar</h1>
+    <p class="sub">Traz para a unidade os arquivos que você já tem no Telegram, organizados em pastas. Nada é reenviado nem ocupa espaço extra.</p>
+    <div class="cartao">
+      <h2>Como fica na unidade</h2>
+      <p class="dica caminho">Infinyt Drive\Telegram\<b>Nome da conversa</b>\Fotos · Vídeos · Músicas · Documentos · Programas · Compactados · Outros</p>
+      <p class="dica">Apagar um arquivo dessa pasta tira ele só da unidade: a mensagem original continua no Telegram. Figurinhas, GIFs, áudios de voz e vídeos redondos ficam de fora.</p>
+      <div class="sync-status" id="syncStatus">Ainda não sincronizado.</div>
+      <div class="barra oculto" id="syncBarra"><i class="anda"></i></div>
+      <div class="acoes">
+        <button class="prim" id="btSincronizar">Sincronizar agora</button>
+        <label class="chave"><input type="checkbox" id="optSyncAuto"> Sincronizar sozinho (a cada 15 minutos)</label>
+      </div>
+    </div>
+    <div class="cartao">
+      <h2>Pastas = canais privados</h2>
+      <p class="dica">Cada pasta que você cria na unidade (fora da pasta Telegram) vira um <b>canal privado</b> com o mesmo nome, e os arquivos dela ficam guardados lá. E cada canal privado que você criar no Telegram, até pelo celular, vira uma pasta aqui. O que você enviar no canal aparece na pasta, e o que apagar no canal some da pasta. Renomear a pasta renomeia o canal.</p>
+      <p class="dica">Apagar a pasta inteira só tira ela da unidade: o canal continua no Telegram, com tudo, e você traz de volta aqui.</p>
+      <div class="convs" id="listaPastas"><p class="vazio">Nenhuma pasta ainda. Crie uma pasta na unidade ou um canal privado no Telegram.</p></div>
+    </div>
+    <div class="cartao">
+      <h2>Conversas para sincronizar</h2>
+      <p class="dica">Marque de onde trazer os arquivos (vão para a pasta Telegram). Seus canais privados não aparecem aqui porque já viram pastas.</p>
+      <div class="linha">
+        <input id="filtroConv" placeholder="Procurar conversa..." spellcheck="false">
+        <button class="sec" id="btMarcarMeus">Só os meus</button>
+        <button class="sec" id="btDesmarcar">Desmarcar todos</button>
+      </div>
+      <div class="convs" id="listaConv"><p class="vazio">Abra esta aba conectado para carregar suas conversas.</p></div>
+      <div class="acoes"><button class="sec" id="btSalvarConv">Salvar escolha</button></div>
+    </div>
+    <div class="cartao">
+      <h2>Outros computadores</h2>
+      <p class="dica">Instale o Infinyt Drive no outro computador e entre com a <b>mesma conta</b>. A unidade aparece igual, com as mesmas pastas e arquivos. O que você muda em um computador aparece no outro em cerca de 1 minuto.</p>
+      <div class="acoes"><button class="sec" id="btBuscar">Buscar mudanças agora</button></div>
+    </div>
+  </section>
+
+  <section id="telaOpcoes" class="tela oculto">
+    <h1>Opções</h1>
+    <div class="cartao">
+      <label class="chave"><input type="checkbox" id="optAutoMount"> Montar a unidade automaticamente ao abrir</label>
+      <label class="chave"><input type="checkbox" id="optAutoStart"> Iniciar com o Windows (minimizado na bandeja)</label>
+      <label>Cache local máximo (GB)<input id="optCache" type="number" min="1" max="500"></label>
+      <p class="dica">O cache guarda cópias dos arquivos abertos recentemente para ficarem rápidos. Mudança vale na próxima montagem.</p>
+      <label>Conexões para baixar (1 a 8)<input id="optConexoes" type="number" min="1" max="8"></label>
+      <p class="dica">Mais conexões deixam os downloads grandes mais rápidos. Se o Telegram pedir para ir mais devagar, o app volta para uma conexão sozinho por alguns minutos. Use 1 para desligar.</p>
+      <h2>Cache de carregamento</h2>
+      <p class="dica">Guarda só o começo de cada arquivo (o que o Windows usa para miniaturas e informações), para as pastas abrirem rápido. Ao abrir uma pasta, ele já vai buscando sozinho. Usa no máximo 1 GB.</p>
+      <p class="dica" id="infoPrevias"></p>
+      <h2>Ícones e miniaturas</h2>
+      <label class="chave"><input type="checkbox" id="optMiniaturas"> Pré-carregar ícones e miniaturas de toda a unidade em segundo plano</label>
+      <p class="dica">Prepara aos poucos, sem atrapalhar, os ícones de programas e as miniaturas de fotos, vídeos, PDF, livros e documentos. O Windows guarda tudo, então as pastas já abrem com os ícones prontos — até depois de reiniciar. A pasta que você abre passa na frente.</p>
+      <p class="dica" id="infoMiniaturas"></p>
+      <div class="acoes"><button class="prim" id="btSalvarOpc">Salvar</button><button class="sec" id="btLimparPrevias">Limpar cache de carregamento</button></div>
+    </div>
+    <div class="cartao" id="cartaoCofre">
+      <h2>Cofre</h2>
+      <p class="dica">Uma unidade separada, cifrada antes de sair do PC: nem o Telegram consegue ler o conteúdo ou os nomes dos arquivos. Os arquivos do Cofre não abrem pelo Telegram do celular, só por esta unidade.</p>
+      <p class="dica" id="cofreEstado"></p>
+      <div id="cofreForm" class="linha">
+        <label class="largo">Senha do Cofre (mínimo 8 caracteres)<input id="cofreSenha" type="password" autocomplete="new-password"></label>
+        <label class="largo" id="cofreConfirmaRotulo">Repita a senha<input id="cofreConfirma" type="password" autocomplete="new-password"></label>
+      </div>
+      <p class="aviso oculto" id="cofreAviso">Anote essa senha num lugar seguro. Se ela for perdida, ninguém consegue abrir os arquivos do Cofre, nem o app, nem o Telegram.</p>
+      <p class="erro-inline oculto"></p>
+      <div class="acoes">
+        <button class="prim" id="btCofre">Criar Cofre</button>
+        <button class="sec oculto" id="btAbrirCofre2">Abrir Cofre</button>
+        <button class="perigo oculto" id="btEsquecerCofre">Esquecer a senha neste PC</button>
+      </div>
+    </div>
+    <div class="cartao">
+      <h2>Conta e dados</h2>
+      <p class="dica">Os arquivos ficam no canal privado <b id="nomeCanal">Infinyt Drive</b>. O índice (nomes e pastas) é salvo também no canal, fixado.</p>
+      <div class="acoes">
+        <button class="sec" id="btBackup">Salvar índice no Telegram agora</button>
+        <button class="sec" id="btDados">Abrir pasta de dados</button>
+        <button class="perigo" id="btSair">Sair da conta</button>
+      </div>
+    </div>
+    <div class="cartao oculto" id="cartaoGerador">
+      <h2>Gerador de códigos</h2>
+      <p class="dica">Aparece só neste PC, porque é o único com a chave do gerador. Cole o número que a pessoa mandou, gere e envie o código para ela. O mesmo número sempre gera o mesmo código.</p>
+      <div class="linha">
+        <label class="largo">Número da conta (ID do Telegram)<input id="gerId" inputmode="numeric" autocomplete="off"></label>
+        <label class="largo">Nome ou @ da pessoa (para você lembrar)<input id="gerNome" autocomplete="off"></label>
+      </div>
+      <p class="erro-inline oculto"></p>
+      <div class="acoes"><button class="prim" id="btGerar">Gerar código</button></div>
+      <div id="gerResultado" class="oculto">
+        <p class="dica" id="gerInfo"></p>
+        <div class="codigo" id="gerCodigo"></div>
+        <div class="acoes"><button class="sec" id="btCopiarMensagem">Copiar mensagem pronta</button><button class="sec" id="btCopiarCodigo">Copiar só o código</button></div>
+      </div>
+      <p class="dica" id="gerTotal"></p>
+    </div>
+    <div class="cartao">
+      <h2>Sobre</h2>
+      <p class="dica">Infinyt Drive é um app independente e não oficial que usa a API do Telegram. Código aberto sob licença MIT: github.com/ogabrielgamer/infinyt-drive</p>
+      <p class="dica">Usa componentes de terceiros: WinFsp - Windows File System Proxy, Copyright (C) Bill Zissimopoulos (github.com/winfsp/winfsp); rclone (rclone.org, licença MIT); GramJS (licença MIT); Electron (licença MIT). As licenças completas vêm na pasta do app.</p>
+    </div>
+  </section>
+
+  <section id="telaVelocidade" class="tela oculto">
+    <h1>Velocidade</h1>
+    <p class="sub">Compare a velocidade da sua internet com a que o Telegram está entregando agora.</p>
+
+    <section class="bloco medidor">
+      <div class="bloco-topo"><h2>Sua internet</h2><button class="sec" id="btTeste">Testar internet</button></div>
+      <dl class="numeros tres">
+        <div><dd id="vDown">—</dd><dt>download</dt></div>
+        <div><dd id="vUp">—</dd><dt>upload</dt></div>
+        <div><dd id="vPing">—</dd><dt>latência</dt></div>
+      </dl>
+      <p class="dica" id="vEstado">Leva de 15 a 40 segundos. O teste usa os servidores da Cloudflare, e o resultado fica só no seu PC.</p>
+    </section>
+
+    <section class="bloco medidor">
+      <h2>Com o Telegram, agora</h2>
+      <dl class="numeros tres">
+        <div><dd id="tUp">—</dd><dt>enviando</dt></div>
+        <div><dd id="tDown">—</dd><dt>baixando</dt></div>
+        <div><dd id="tMax">—</dd><dt>maior velocidade hoje</dt></div>
+      </dl>
+      <p class="dica" id="tDica">Os números aparecem enquanto houver arquivos sendo enviados ou baixados pela unidade.</p>
+    </section>
+  </section>
+
+  <section id="telaRegistro" class="tela oculto">
+    <h1>Registro</h1>
+    <pre id="log" class="log"></pre>
+  </section>
+
+  <div id="toast" class="toast oculto"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

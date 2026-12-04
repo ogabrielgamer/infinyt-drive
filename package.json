@@ -1,0 +1,57 @@
+{
+  "name": "infinyt-drive",
+  "productName": "Infinyt Drive",
+  "version": "1.0.0",
+  "description": "Armazenamento ilimitado no Windows usando a sua conta do Telegram: unidade T: no Explorador, Cofre cifrado, arquivos grandes e vários PCs. App não oficial que usa a API do Telegram.",
+  "main": "main.js",
+  "author": "Gabriel Souza (@ogabriel.ssz)",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/ogabrielgamer/infinyt-drive#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ogabrielgamer/infinyt-drive.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ogabrielgamer/infinyt-drive/issues"
+  },
+  "keywords": [
+    "telegram",
+    "armazenamento-ilimitado",
+    "unlimited-storage",
+    "cloud-storage",
+    "nuvem",
+    "backup",
+    "windows",
+    "virtual-drive",
+    "drive-virtual",
+    "webdav",
+    "rclone",
+    "winfsp",
+    "electron",
+    "mtproto",
+    "gramjs",
+    "criptografia",
+    "encryption"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "chave": "node scripts/definir-chave.js",
+    "empacotar": "node scripts/empacotar.mjs",
+    "test": "node tests/rodar.js"
+  },
+  "dependencies": {
+    "big-integer": "^1.6.52",
+    "qrcode": "^1.5.4",
+    "telegram": "^2.26.22"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.4",
+    "electron": "45.5.0",
+    "pe-library": "2.0.3",
+    "resedit": "3.1.1"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

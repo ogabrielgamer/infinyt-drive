@@ -1,0 +1,42 @@
+'use strict';
+const { contextBridge, ipcRenderer } = require('electron');
+
+const call = (ch) => (...a) => ipcRenderer.invoke(ch, ...a);
+
+contextBridge.exposeInMainWorld('api', {
+  estado: call('estado'),
+  enviarCodigo: call('enviarCodigo'),
+  entrar: call('entrar'),
+  senha: call('senha'),
+  qrIniciar: call('qrIniciar'),
+  qrCancelar: call('qrCancelar'),
+  pararReconexao: call('pararReconexao'),
+  limparPrevias: call('limparPrevias'),
+  aoErro: (fn) => ipcRenderer.on('erro', (_e, m) => fn(m)),
+  montar: call('montar'),
+  desmontar: call('desmontar'),
+  instalarWinfsp: call('instalarWinfsp'),
+  abrirUnidade: call('abrirUnidade'),
+  letras: call('letras'),
+  backup: call('backup'),
+  conversas: call('conversas'),
+  salvarSync: call('salvarSync'),
+  sincronizar: call('sincronizar'),
+  buscarMudancas: call('buscarMudancas'),
+  reativarPasta: call('reativarPasta'),
+  sair: call('sair'),
+  abrirInstagram: call('abrirInstagram'),
+  ativar: call('ativar'),
+  gerarCodigo: call('gerarCodigo'),
+  historicoCodigos: call('historicoCodigos'),
+  copiar: call('copiar'),
+  ativarCofre: call('ativarCofre'),
+  esquecerCofre: call('esquecerCofre'),
+  abrirCofre: call('abrirCofre'),
+  testarInternet: call('testarInternet'),
+  aoProgressoTeste: (fn) => ipcRenderer.on('testeProgresso', (_e, p) => fn(p)),
+  abrirDados: call('abrirDados'),
+  opcoes: call('opcoes'),
+  salvarOpcoes: call('salvarOpcoes'),
+  aoMudarEstado: (fn) => ipcRenderer.on('estado', (_e, s) => fn(s)),
+});

@@ -1,0 +1,16 @@
+# Dependências e builds
+node_modules/
+dist/
+.cache-downloads/
+
+# A chave do app (api_id/api_hash) nunca vai para o repositório
+src/chave-api.dat
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Chave do gerador de códigos de ativação: só no PC do criador, nunca no repositório
+*.key
+codigos-gerados.csv
