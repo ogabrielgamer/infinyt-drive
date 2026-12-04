@@ -5,7 +5,7 @@
 //   GET  /g/<slug>          página que gera o código curto (ex.: K7P4-QX2M)
 //   POST /g/<slug>/gerar    {id}          -> {curto}
 //   POST /api/trocar        {id, curto}   -> {codigo}  (o app troca o código curto pelo completo, uma vez)
-const CDN = 'https://cdn.jsdelivr.net/gh/ogabrielgamer/infinyt-drive@main/site/';
+const CDN = 'https://raw.githubusercontent.com/ogabrielgamer/infinyt-drive/main/site/';
 const PAGINA_URL = CDN + 'pagina.html'; // gerador (caminho secreto)
 const INICIO_URL = CDN + 'inicio.html'; // página pública do app
 const ALFABETO = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
