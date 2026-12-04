@@ -5,7 +5,9 @@
 //   GET  /g/<slug>          página que gera o código curto (ex.: K7P4-QX2M)
 //   POST /g/<slug>/gerar    {id}          -> {curto}
 //   POST /api/trocar        {id, curto}   -> {codigo}  (o app troca o código curto pelo completo, uma vez)
-const PAGINA_URL = 'https://cdn.jsdelivr.net/gh/ogabrielgamer/infinyt-drive@main/site/pagina.html';
+const CDN = 'https://cdn.jsdelivr.net/gh/ogabrielgamer/infinyt-drive@main/site/';
+const PAGINA_URL = CDN + 'pagina.html'; // gerador (caminho secreto)
+const INICIO_URL = CDN + 'inicio.html'; // página pública do app
 const ALFABETO = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 const enc = new TextEncoder();
 const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -48,18 +50,22 @@ async function codigoCompleto(c, id) {
   return 'INF-' + b64url(await crypto.subtle.sign({ name: 'Ed25519' }, k, enc.encode('infinyt-drive:ativacao:v1:' + id)));
 }
 async function corpo(r) { try { return await r.json(); } catch { return {}; } }
+async function servir(url, extra = {}) {
+  const p = await fetch(url, { cf: { cacheTtl: 600, cacheEverything: true } });
+  if (!p.ok) return new Response('Tente de novo em alguns segundos.', { status: 502 });
+  return new Response(await p.text(), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300', ...extra } });
+}
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === 'POST' && url.pathname === '/api/iniciar') return iniciar(env);
+    if (request.method === 'GET' && url.pathname === '/') return servir(INICIO_URL);
     const c = await config(env);
     if (!c) return new Response('Infinyt Drive: site ainda não iniciado.', { status: 503 });
     const base = '/g/' + c.slug;
     if (request.method === 'GET' && (url.pathname === base || url.pathname === base + '/')) {
-      const p = await fetch(PAGINA_URL, { cf: { cacheTtl: 600, cacheEverything: true } });
-      if (!p.ok) return new Response('Tente de novo em alguns segundos.', { status: 502 });
-      return new Response(await p.text(), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' } });
+      return servir(PAGINA_URL, { 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer' });
     }
     if (request.method === 'POST' && url.pathname === base + '/gerar') {
       const { id } = await corpo(request);
@@ -72,6 +78,6 @@ export default {
       if (!idValido(id) || !n || n !== (await codigoCurto(c, id))) return json({ erro: 'Código incorreto para esta conta.' }, 403);
       return json({ codigo: await codigoCompleto(c, id) });
     }
-    return new Response('Infinyt Drive', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
+    return Response.redirect(url.origin + '/', 302);
   },
 };
