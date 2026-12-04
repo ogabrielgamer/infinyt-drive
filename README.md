@@ -16,7 +16,7 @@ Uma unidade **T:** no Explorador de Arquivos, que funciona como um HD externo se
 [![Windows 10 e 11](https://img.shields.io/badge/Windows-10%20%7C%2011-081340)](#o-que-você-precisa)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-081340)](LICENSE.txt)
 
-🔑 **Para ativar, siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram e peça o seu código grátis no Direct.**
+🔑 **Para ativar, gere o seu código grátis na [página de download](https://infinyt-drive.ogabrielssz.workers.dev/#codigo-acesso).** Tudo na mesma página: o app, o tutorial e o código.
 
 </div>
 
@@ -160,13 +160,13 @@ Você entra **uma vez só**. Depois, o app lembra do login sozinho.
 
 ## Ativação: o seu código pessoal
 
-Depois do login, o app pede um **código de ativação**. Ele é **gratuito**: **siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram**. No Destaque **Infinyt Drive** tem o link do site que gera o seu código na hora. Você ativa **uma vez só**.
+Depois do login, o app pede um **código de ativação**. Ele é **gratuito** e sai na hora, na [página de download](https://infinyt-drive.ogabrielssz.workers.dev/#codigo-acesso). Você ativa **uma vez só**.
 
 <p align="center"><img src="docs/img/ativar.png" alt="Tela de ativação do Infinyt Drive com o número da conta e o campo do código" width="75%"></p>
 
 1. Na tela **Ative o Infinyt Drive** aparece o **número da sua conta** do Telegram.
-2. Siga **@ogabriel.ssz** no Instagram e abra o Destaque **Infinyt Drive**. Toque no link do site (pode ser pelo celular).
-3. No site, digite o número da sua conta e toque em **Gerar meu código**. Sai um código curto, tipo `K7P4-QX2M`.
+2. Abra a [página de download](https://infinyt-drive.ogabrielssz.workers.dev/#codigo-acesso) (pode ser pelo celular) e vá até **Gere seu código de acesso**.
+3. Digite o número da sua conta e toque em **Gerar meu código**. Sai um código curto, tipo `K7P4-QX2M`.
 4. No PC, digite esse código no campo **Código de ativação** e clique em **Ativar**. O app confere o código pela internet uma vez e monta a unidade sozinho. Você não precisa digitar de novo, nem quando o PC reinicia.
 
 > [!TIP]
@@ -369,7 +369,7 @@ Confira maiúsculas, minúsculas e o Caps Lock. A senha é a que você criou no 
 Sim. O app é gratuito e de código aberto, e o armazenamento do Telegram não tem custo. O Telegram Premium é opcional e só aumenta a velocidade.
 
 **Por que preciso de um código de ativação?**<br>
-É gratuito: siga [@ogabriel.ssz](https://www.instagram.com/ogabriel.ssz/) no Instagram e gere o seu código no site que está no Destaque **Infinyt Drive**, com o número que aparece na tela de ativação.
+É gratuito: gere o seu código na [página de download](https://infinyt-drive.ogabrielssz.workers.dev/#codigo-acesso), com o número que aparece na tela de ativação.
 
 **Perdi o código ou formatei o PC. E agora?**<br>
 Gere de novo no site, com o mesmo número: o código de uma conta é sempre o mesmo.
@@ -433,7 +433,7 @@ O arquivo gerado (`src/chave-api.dat`) está no `.gitignore`. Para testar sem gr
 
 Cada código é uma assinatura digital **Ed25519** do ID da conta do Telegram da pessoa. O app confere com as chaves públicas que estão em `src/ativacao.js`, sem servidor, então um código só vale para a conta certa.
 
-O **site de ativação** (`site/`) roda num Cloudflare Worker grátis. Ele dá um código curto (HMAC do ID) e o app troca esse código, uma única vez, pelo código completo assinado com a chave do site. A chave privada do site foi criada dentro da própria Cloudflare e nunca saiu de lá; a página fica num caminho secreto, divulgado só nos Destaques do Instagram. Os códigos são gerados com a chave privada do criador (`gerador-infinyt.key`), que **não está no repositório**: no PC onde esse arquivo está, ao lado do `Infinyt Drive.exe` ou na pasta de dados, o app mostra o **Gerador de códigos** em Opções e já vem ativado.
+O **site de ativação** (`site/`) roda num Cloudflare Worker grátis. Ele dá um código curto (HMAC do ID) e o app troca esse código, uma única vez, pelo código completo assinado com a chave do site. A chave privada do site foi criada dentro da própria Cloudflare e nunca saiu de lá; o formulário que gera o código curto fica na própria página de download. Os códigos são gerados com a chave privada do criador (`gerador-infinyt.key`), que **não está no repositório**: no PC onde esse arquivo está, ao lado do `Infinyt Drive.exe` ou na pasta de dados, o app mostra o **Gerador de códigos** em Opções e já vem ativado.
 
 ### Rodar, testar e empacotar
 
