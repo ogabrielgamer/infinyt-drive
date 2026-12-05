@@ -60,6 +60,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (request.method === 'POST' && url.pathname === '/api/iniciar') return iniciar(env);
+    if (url.pathname === '/api/muse') { let n = await env.DADOS.get('muse:restantes'); n = n === null ? 29 : +n; if (request.method === 'POST') { const ip = request.headers.get('cf-connecting-ip') || 'x'; const k = 'muse:ip:' + b64url(await crypto.subtle.digest('SHA-256', enc.encode('muse:' + ip))); if (n > 0 && !(await env.DADOS.get(k))) { n = n - 1; await env.DADOS.put('muse:restantes', String(n)); await env.DADOS.put(k, '1', { expirationTtl: 2592000 }); } } return json({ restantes: n }); }
     if (request.method === 'GET' && url.pathname === '/') return servir(INICIO_URL);
     const c = await config(env);
     if (!c) return new Response('Infinyt Drive: site ainda não iniciado.', { status: 503 });
